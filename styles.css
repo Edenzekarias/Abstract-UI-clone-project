@@ -1,0 +1,340 @@
+/*
+ * 1. CSS Reset & Global Styles
+ * Use a mobile-first approach for styling.
+ */
+* {
+    /* Simple reset to remove default padding and margins */
+    margin: 0;
+    padding: 0;
+    /* Use 'border-box' for easier layout calculations */
+    box-sizing: border-box;
+}
+
+body {
+    /* Apply 'Inter' font */
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background-color: #ffffff;
+    color: #333;
+}
+
+/* Base styles for the main content container */
+main {
+    padding: 1.5rem 1rem; /* Padding for mobile screens */
+    max-width: 1200px; /* Max width for desktop viewing */
+    margin: 0 auto; /* Center the container on larger screens */
+}
+
+/*
+ * 9. Styles for the Top Navigation Bar
+ */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem; /* Mobile padding */
+    background-color: #191A1B; /* Dark background */
+    color: white;
+    position: sticky; /* Keeps the navigation bar at the top when scrolling */
+    top: 0;
+    z-index: 1000; /* Ensures it stays on top of other content */
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* Space between logo, divider, and link */
+}
+
+.abstract-logo-nav {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #4C5FD5; /* Abstract Blue */
+}
+
+.divider {
+    color: white;
+    font-size: 1.25rem;
+}
+
+.help-center-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.help-center-link:hover {
+    text-decoration: underline;
+}
+
+.nav-right {
+    display: none; /* Hide buttons on small (mobile) screens initially */
+    gap: 0.5rem;
+}
+
+/* Base button styles */
+.btn {
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.btn-submit {
+    /* Primary Button: Submit a Request */
+    color: white;
+    background-color: #191A1B;
+    border: 1px solid white;
+}
+
+.btn-submit:hover {
+    background-color: #333;
+}
+
+.btn-signin {
+    /* Secondary Button: Sign In */
+    color: #191A1B; /* Dark text */
+    background-color: white;
+    border: 1px solid white;
+}
+
+.btn-signin:hover {
+    background-color: #f0f0f0;
+}
+
+
+/*
+ * 2. Styles for the Header/H1 ("How can we help?")
+ */
+header h1 {
+    text-align: center;
+    font-size: 2.5rem; /* Larger font size for the main title */
+    margin-bottom: 2rem;
+    color: #191A1B; /* A very dark color for the text */
+}
+
+/*
+ * 3. Styles for the Search Container
+ */
+.search-container {
+    display: flex;
+    margin: 0 auto;
+    max-width: 500px; /* Constrain the search bar width */
+    margin-bottom: 3rem;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    overflow: hidden; /* To make sure the input and button align neatly */
+}
+
+.search-container input {
+    flex-grow: 1; /* Input takes up available space */
+    padding: 0.75rem 1rem;
+    border: none;
+    font-size: 1rem;
+}
+
+.search-container button {
+    /* Distinct style for the search button */
+    background-color: #4C5FD5; /* Abstract's primary blue */
+    color: white;
+    padding: 0.75rem 1rem;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    border-left: 1px solid #4C5FD5;
+}
+
+/*
+ * 5. Styles for the Content Links Section (Mobile-First)
+ */
+.links-section {
+    display: flex;
+    flex-direction: column; 
+    gap: 2.5rem; /* Vertical space between link items */
+    padding: 1rem 0;
+}
+
+.link-item {
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+}
+
+.icon-placeholder {
+    width: 60px;
+    height: 60px;
+    background-color: #EBF0F8; 
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem; /* Icon size for mobile */
+    color: #4C5FD5;
+    font-weight: bold;
+}
+
+.link-item h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.link-item h3 a {
+    color: #191A1B;
+    text-decoration: none;
+}
+
+.link-item h3 a:hover {
+    text-decoration: underline;
+}.link-item p {
+    font-size: 1rem;
+    color: #616467;
+    margin-bottom: 1rem;
+}
+
+.learn-more {
+    color: #4C5FD5;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.learn-more:hover {
+    text-decoration: underline;
+}
+
+/*
+ * 7. Styles for the Footer (Mobile-First)
+ */
+.main-footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 3rem 1rem 1rem;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column h4 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    font-weight: bold;
+}
+
+.footer-column ul {
+    list-style: none;
+    margin-bottom: 1rem;
+}
+
+.footer-column ul li a,
+.footer-column p,
+.footer-column a[href^="mailto"] {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.footer-column p {
+    margin-top: 1rem;
+}
+
+.copyright-column {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #333;
+    text-align: left;
+    font-size: 0.8rem;
+    order: -1;
+}
+
+.abstract-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #4C5FD5;
+    margin-bottom: 1rem;
+}
+
+/*
+ * 4. Add a Media Query for Tablet/Desktop Responsiveness
+ */
+@media (min-width: 768px) {
+    
+    /* Global Main Padding */
+    main {
+        padding: 4rem 2rem;
+    }
+    header h1 {
+        font-size: 3.5rem;
+    }
+    
+    /* Navigation Bar */
+    .top-nav {
+        padding: 1rem 2rem;
+    }
+
+    .nav-right {
+        display: flex;
+    }
+    
+    /* Grid Layout for Links Section */
+    .links-section {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 3rem 4%;
+    }
+
+    .link-item {
+        width: 48%; 
+        flex-direction: row; 
+        align-items: flex-start;
+    }
+
+    .icon-placeholder {
+        margin-right: 1.5rem;
+        margin-bottom: 0;
+        width: 80px;
+        height: 80px; 
+        font-size: 2rem; /* Icon size for desktop */
+        flex-shrink: 0;
+    }
+
+    .text-content {
+        flex-grow: 1;
+    }
+
+    /* Footer Layout */
+    .footer-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-bottom: 2rem;
+    }
+    
+    .footer-column {
+        width: 15%; 
+    }
+    
+    .copyright-column {
+        order: 1;
+        width: 100%;
+        text-align: right; 
+        padding-top: 2rem;
+    }
+
+    .abstract-logo {
+        float: right;
+        margin-left: 2rem;
+    }
+}
